@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giải Phương Trình Bậc Hai</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background: #f3f4f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .card {
+            background: #fff;
+            padding: 32px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+        h2 {
+            margin: 0 0 24px;
+            color: #111827;
+            font-size: 20px;
+        }
+        .inputs {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+        input {
+            width: 65px;
+            padding: 10px 6px;
+            font-size: 18px;
+            text-align: center;
+            border: 2px solid #d1d5db;
+            border-radius: 8px;
+            outline: none;
+        }
+        input:focus {
+            border-color: #2563eb;
+        }
+        .result {
+            background: #eff6ff;
+            color: #1e40af;
+            padding: 16px;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            min-height: 24px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Giải phương trình bậc 2</h2>
+    <div class="inputs">
+        <input type="number" id="a" placeholder="a" step="any" oninput="giai()"> x² +
+        <input type="number" id="b" placeholder="b" step="any" oninput="giai()"> x +
+        <input type="number" id="c" placeholder="c" step="any" oninput="giai()"> = 0
+    </div>
+    <div class="result" id="kq">Nhập a, b, c để xem đáp án</div>
+</div>
+
+<script>
+    function giai() {
+        const valA = document.getElementById('a').value;
+        const valB = document.getElementById('b').value;
+        const valC = document.getElementById('c').value;
+        const kq = document.getElementById('kq');
+
+        if (valA === '' || valB === '' || valC === '') {
+            kq.textContent = 'Nhập đủ 3 số a, b, c';
+            return;
+        }
+
+        const a = parseFloat(valA);
+        const b = parseFloat(valB);
+        const c = parseFloat(valC);
+
+        // Xử lý trường hợp a = 0 (bậc nhất)
+        if (a === 0) {
+            if (b === 0) {
+                kq.textContent = c === 0 ? 'Vô số nghiệm' : 'Vô nghiệm';
+            } else {
+                kq.textContent = 'x = ' + round(-c / b);
+            }
+            return;
+        }
+
+        // Tính delta
+        const delta = b * b - 4 * a * c;
+
+        if (delta < 0) {
+            kq.textContent = 'Vô nghiệm';
+        } else if (delta === 0) {
+            kq.textContent = 'Nghiệm kép: x = ' + round(-b / (2 * a));
+        } else {
+            const x1 = round((-b + Math.sqrt(delta)) / (2 * a));
+            const x2 = round((-b - Math.sqrt(delta)) / (2 * a));
+            kq.textContent = `x₁ = ${x1}  |  x₂ = ${x2}`;
+        }
+    }
+
+    function round(num) {
+        return Math.round(num * 10000) / 10000;
+    }
+</script>
+
+</body>
+</html>
